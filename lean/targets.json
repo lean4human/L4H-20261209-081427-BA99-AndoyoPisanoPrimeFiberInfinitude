@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-081427-BA99-AndoyoPisanoPrimeFiberInfinitude",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define the Fibonacci sequence with initial values $a$ and $b$ by\n$$\nF_0=a,\\qquad F_1=b,\\qquad F_{n+2}=F_{n+1}+F_n\\quad(n\\ge 0).\n$$\nFor each odd prime $p$, let $\\pi_p(a,b)$ be the least positive integer $t$ such that $F_{n+t}\\equiv F_n\\pmod p$ for every $n\\ge 0$. For $j\\in\\{-1,0,1\\}$, define\n$$\nN_j(p,a,b)=\\#\\left\\{n:0\\le n<\\pi_p(a,b),\\ \\left(\\frac{F_n}{p}\\right)=j\\right\\},\n\\qquad\nK(p,a,b)=N_1(p,a,b)-N_{-1}(p,a,b)-N_0(p,a,b).\n$$\nThe counts are counts of indices, so a repeated residue contributes at each occurrence. The subtractions are in the integers. Define the prime fiber and the Pisano set by\n$$\n\\vartheta_{(a,b)}(k)=\\{p:p\\text{ is an odd prime},\\ K(p,a,b)=k\\},\n\\qquad\n\\chi(a,b)=\\{K(p,a,b):p\\text{ is an odd prime}\\}.\n$$\n\nFor every such pair $(a,b)$ and every $k\\in\\chi(a,b)$, is $\\vartheta_{(a,b)}(k)$ countably infinite?",
+          "title": "Andoyo Question 5.2 on Infinitely Many k-Pisano–Legendre Primes",
+          "value": "The question asks whether every attained Pisano–Legendre count difference recurs at infinitely many odd primes for each fixed pair of integer initial values."
+        },
+        "zh": {
+          "statement": "以 $a$ 和 $b$ 为初值，定义斐波那契数列\n$$\nF_0=a,\\qquad F_1=b,\\qquad F_{n+2}=F_{n+1}+F_n\\quad(n\\ge 0).\n$$\n对每个奇素数 $p$，令 $\\pi_p(a,b)$ 为满足对所有 $n\\ge 0$ 均有 $F_{n+t}\\equiv F_n\\pmod p$ 的最小正整数 $t$。对 $j\\in\\{-1,0,1\\}$，定义\n$$\nN_j(p,a,b)=\\#\\left\\{n:0\\le n<\\pi_p(a,b),\\ \\left(\\frac{F_n}{p}\\right)=j\\right\\},\n\\qquad\nK(p,a,b)=N_1(p,a,b)-N_{-1}(p,a,b)-N_0(p,a,b).\n$$\n这里按下标计数，同一余数每出现一次就计一次。减法在整数中进行。定义素数原像和皮萨诺集合\n$$\n\\vartheta_{(a,b)}(k)=\\{p:p\\text{ 为奇素数},\\ K(p,a,b)=k\\},\n\\qquad\n\\chi(a,b)=\\{K(p,a,b):p\\text{ 为奇素数}\\}.\n$$\n\n对每个这样的初值对 $(a,b)$ 和每个 $k\\in\\chi(a,b)$，集合 $\\vartheta_{(a,b)}(k)$ 是否可数无限？",
+          "title": "Andoyo 问题 5.2：k-皮萨诺–勒让德素数的无穷性",
+          "value": "这个问题考察固定整数初值对后，每个已出现的皮萨诺–勒让德计数差值是否都会在无穷多个奇素数处再次出现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jason D. Andoyo"
+        ],
+        "locator": "arXiv:2601.10561v1, Section 5, p. 23, Question 5.2.",
+        "path": "README.md",
+        "prior_credit": "Jason D. Andoyo posed Question 5.2. TrureTuring refutes its universal assertion in the cited theorem. The initial values (0,3) give the value −1 at p = 3. An alternating recurrence identity forces even least periods at every other odd prime for these initial values, so the corresponding count differences are even and the fiber at −1 is exactly {3}.",
+        "revision": "bb0dfa096cd522b20597179382413256a18cef0e",
+        "sha256": "11b4675e3a12f4483cc7528f7bb4b5be0b2c15f4af2a245ce202647f4561e216"
+      },
+      "state": "preparing",
+      "target_digest": "5015596921f1e2250fb4e7964df1b715fe4621a394f827e4466441e78941613a"
+    }
+  }
 }
