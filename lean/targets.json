@@ -24,6 +24,30 @@
           "value": "这个问题考察固定整数初值对后，每个已出现的皮萨诺–勒让德计数差值是否都会在无穷多个奇素数处再次出现。"
         }
       },
+      "review": {
+        "boundary_cases": "The seed pair with both entries zero and the prime two are excluded. Individual zero seeds, negative seeds and odd primes dividing both seeds are allowed. The counting interval starts at zero and excludes the next period endpoint.",
+        "correspondence": {
+          "conclusion": "The affirmative assertion requires the full odd prime fiber for each such value to be infinite, which gives countably infinite cardinality for a set of natural numbers.",
+          "correspondence": "The Lean target uses the same seeds and value in the Pisano set and the full fiber. The integer difference subtracts both the negative and zero Legendre counts.",
+          "definitions": "The manuscript follows Section One for the recurrence and Legendre symbol, Definitions 2.6 and 2.7 for periods and counts, and the definition before Table Three for the full fiber.",
+          "hypotheses": "The two seeds are arbitrary integers and their pair differs from the zero pair. The value must be attained at an odd prime for those seeds.",
+          "reviewer": "site-review-IdF0eoh9ZGYUaxNZoVfUzAA5j7IXLY_WOfPF8DBcCfg",
+          "scope": "The target covers the entire original question of Jason D. Andoyo. The cited Trureturing theorem separately refutes its affirmative assertion.",
+          "source_statement": "Question 5.2 on page 23 of Jason D. Andoyo’s first preprint version asks whether each attained difference for each permitted seed pair has countably infinitely many odd prime realizations."
+        },
+        "dependencies": "The target uses finite index ranges, sets of natural numbers, the natural least period, equality in the residue ring, and the Mathlib Legendre symbol with a primality witness.",
+        "domains": "The seeds and the count difference are integers. Sequence indices and prime moduli are natural numbers. Each counted Legendre symbol has value negative one, zero, or one.",
+        "evidence": {
+          "audit_sha256": "a262f8f1d82c59535283930552a67381a12659522a9b2de5cc4b9ea2f3b859fb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4d7e5227aaf1dca1b9c21ca2b64d76302120f5e77e2d150eebe597c91a60a488"
+        },
+        "nonvacuity": "The recurrence acts by an invertible map on a finite residue pair space, so a positive period exists. An attained value has a prime witness, including in the cited example where only one prime realizes the value.",
+        "preparer": "site-publication-bb0dfa096cd522b20597179382413256a18cef0e",
+        "reviewer": "site-review-IdF0eoh9ZGYUaxNZoVfUzAA5j7IXLY_WOfPF8DBcCfg",
+        "source_sha256": "11b4675e3a12f4483cc7528f7bb4b5be0b2c15f4af2a245ce202647f4561e216",
+        "target_digest": "5015596921f1e2250fb4e7964df1b715fe4621a394f827e4466441e78941613a"
+      },
       "source": {
         "authors": [
           "Jason D. Andoyo"
@@ -34,7 +58,7 @@
         "revision": "bb0dfa096cd522b20597179382413256a18cef0e",
         "sha256": "11b4675e3a12f4483cc7528f7bb4b5be0b2c15f4af2a245ce202647f4561e216"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5015596921f1e2250fb4e7964df1b715fe4621a394f827e4466441e78941613a"
     }
   }

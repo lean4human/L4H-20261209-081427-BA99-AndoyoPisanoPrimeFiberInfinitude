@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index zero is explicit, and either initial term may be zero under the question’s pair condition.",
+      "clause": "recurrence",
+      "conclusion": "The three Lean equations reproduce the two initial terms and the shifted form of Andoyo’s recurrence.",
+      "definitions": "The first two terms are the two initial values. Each later term is the sum of its two predecessors.",
+      "dependencies": "Lean uses natural indices, integer values and integer addition before any reduction modulo a prime.",
+      "hypotheses": "The recurrence is over the integers and makes sense for signed initial values.",
+      "nonvacuity": "The two initial equations and the sum rule specify a term at each successive natural index.",
+      "quantifiers": "For each pair of integer initial values, the sequence is indexed by all natural numbers.",
+      "scope_and_credit": "Section One of Jason D. Andoyo’s preprint gives this recurrence. It is used to define the period and the Legendre counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The congruence includes index zero. If the prime divides both initial values, the sequence is zero modulo that prime and has least period one.",
+      "clause": "least-period",
+      "conclusion": "At the moduli used here, the least positive scalar period equals the natural infimum of the nonempty set of positive periods.",
+      "definitions": "ScalarPeriod requires a positive shift with equality in the residue ring at every index. The definition of pi takes the infimum of these shifts.",
+      "dependencies": "The congruence is expressed with equality of integer casts into the residue ring. Lean takes the infimum in the natural number order.",
+      "hypotheses": "The question uses odd primes as moduli. The scalar period definition itself is available for natural moduli.",
+      "nonvacuity": "The Fibonacci update on a pair of residues is invertible. Its orbit is finite and returns to its starting pair, so the period set is nonempty.",
+      "quantifiers": "For each odd prime considered in the statement, a period must work at every natural index.",
+      "scope_and_credit": "Andoyo’s Definition 2.6 defines the least positive period. The question uses that definition at each odd prime.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is included and the first index of the next period is excluded. Each occurrence of a repeated residue is counted.",
+      "clause": "legendre-index-counts",
+      "conclusion": "The cardinality of the filtered range gives the natural number of occurrences of the selected sign in one period.",
+      "definitions": "Filtering the natural range of the least period by equality of the Legendre symbol to the selected sign implements the paper’s index set.",
+      "dependencies": "The count uses the recurrence, the least period, the Legendre symbol and the cardinality of a finite set of indices.",
+      "hypotheses": "Primality supplies the instance for the Legendre symbol. All primes used in the question are odd.",
+      "nonvacuity": "The period is positive and the Legendre symbol assigns one of the three values to every index in its range.",
+      "quantifiers": "For each prime and fixed pair of seeds, the source counts indices for each of the three Legendre values.",
+      "scope_and_credit": "Andoyo’s Definition 2.7 gives the three index sets. The Lean sign argument is specialized to the three source values in the count difference.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Terms divisible by the prime contribute to the subtracted zero count. Negative differences are allowed.",
+      "clause": "integer-count-difference",
+      "conclusion": "The value used by the Pisano set and prime fiber is exactly the signed count difference in Andoyo’s definition.",
+      "definitions": "The count of Legendre value one is reduced by the count of negative ones and then by the count of zeros.",
+      "dependencies": "The Lean definition depends on the three specializations of the same index count at one prime and the fixed initial values.",
+      "hypotheses": "All natural counts are cast to integers before subtraction, as required for the integer value in the source.",
+      "nonvacuity": "The least period is finite, and each of the three counts is defined even when its index set is empty.",
+      "quantifiers": "For each seed pair and odd prime, the three index counts give one integer value.",
+      "scope_and_credit": "Andoyo’s Definition 2.7 defines the difference that characterizes a prime with the specified value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Prime two is excluded. A value with several witnessing primes is a single element of the Pisano set.",
+      "clause": "attained-values",
+      "conclusion": "A value lies in the Pisano set precisely when some odd prime realizes that same integer difference.",
+      "definitions": "The Pisano set is the image of the count difference over odd primes, expressed as membership via a witnessing prime.",
+      "dependencies": "The set uses the integer count difference and Lean’s natural primality predicate.",
+      "hypotheses": "Primality and inequality with two together impose exactly the source’s odd prime requirement.",
+      "nonvacuity": "The odd prime three supplies an attained difference for each allowed pair, and each member has a prime witness by definition.",
+      "quantifiers": "For each integer value at fixed seeds, membership requires the existence of a natural prime different from two.",
+      "scope_and_credit": "The Pisano set is part of Andoyo’s Definition 2.7 and serves as the domain for the second universal quantifier in Question 5.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prime variable ranges without a cutoff. A prime dividing both seeds remains eligible whenever it attains the value.",
+      "clause": "full-prime-fiber",
+      "conclusion": "The set is the entire collection of odd primes realizing the value specified in Section Four.",
+      "definitions": "Membership means that the prime has the prescribed integer count difference for those same seeds.",
+      "dependencies": "The fiber uses the same integer count difference as the Pisano set and is a subset of the natural numbers.",
+      "hypotheses": "The definition applies to any integer value. In the question, the value is assumed to be attained.",
+      "nonvacuity": "The attainment condition in Question 5.2 guarantees at least one element of the corresponding fiber.",
+      "quantifiers": "For fixed seeds and a fixed integer value, the set ranges over every natural prime different from two.",
+      "scope_and_credit": "The full fiber is defined immediately before Table Three in Andoyo’s paper. The paper introduces a separate truncated set after the table.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Signed seeds, a single zero seed, and a common odd prime divisor are permitted by the stated pair condition.",
+      "clause": "integer-seeds",
+      "conclusion": "The consequent of the seed implication is the claim about every attained value for that pair.",
+      "definitions": "The Lean ordered pair is compared with the pair of two zero integers, as in the original question.",
+      "dependencies": "The seed condition is the integer pair inequality. The odd prime condition is imposed separately in the set definitions.",
+      "hypotheses": "The only seed restriction is that at least one initial value is nonzero.",
+      "nonvacuity": "The pair consisting of zero and three satisfies the seed restriction and is used in the cited refutation.",
+      "quantifiers": "The target universally quantifies over both integer initial values before imposing the pair condition.",
+      "scope_and_credit": "The original seed restriction belongs to Jason D. Andoyo’s Question 5.2. The later Trureturing counterexample uses a pair it permits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The claim includes zero and nonzero attained values, with all qualifying primes retained in the relevant fiber.",
+      "clause": "universal-infinitude",
+      "conclusion": "An infinite subset of the natural numbers is countably infinite, so Set.Infinite expresses the cardinality in the paper.",
+      "definitions": "The attained values are given by the Pisano set. The conclusion uses the full odd prime fiber at the same seeds and value.",
+      "dependencies": "The claim combines the seed predicate, Pisano set, full prime fiber and infinitude for sets of natural numbers.",
+      "hypotheses": "The pair must differ from the zero pair and the integer value must belong to the corresponding Pisano set.",
+      "nonvacuity": "An attained value already has at least one prime witness. Infinitude is the additional assertion asked in the paper.",
+      "quantifiers": "The assertion ranges over every allowed integer seed pair and, for that fixed pair, every attained integer value.",
+      "scope_and_credit": "Jason D. Andoyo posed the question. Trureturing’s later theorem proves the negation of this universal assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4d7e5227aaf1dca1b9c21ca2b64d76302120f5e77e2d150eebe597c91a60a488",
+  "repository": "lean4human/L4H-20261209-081427-BA99-AndoyoPisanoPrimeFiberInfinitude",
+  "reviewer_operation": "site-review-IdF0eoh9ZGYUaxNZoVfUzAA5j7IXLY_WOfPF8DBcCfg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean target account for Andoyo’s full Question 5.2. Section One gives the recurrence and the Legendre symbol, Definitions 2.6 and 2.7 give the least positive period and the signed count difference and its range, and Section Four defines the full prime fiber before Table Three. The target keeps the pair restriction and the attainment condition on the quantified integer value. Infinitude gives exactly countable infinitude because the fiber consists of natural primes.",
+  "source_digest": "11b4675e3a12f4483cc7528f7bb4b5be0b2c15f4af2a245ce202647f4561e216",
+  "target_id": "proposition"
+}

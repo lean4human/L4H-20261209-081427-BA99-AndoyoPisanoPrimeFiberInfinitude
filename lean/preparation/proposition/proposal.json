@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Define the Fibonacci sequence with initial values $a$ and $b$ by\n$$\nF_0=a,\\qquad F_1=b,\\qquad F_{n+2}=F_{n+1}+F_n\\quad(n\\ge 0).\n$$",
+      "id": "recurrence",
+      "lean_fragment": "def AndoyoPisano.F (a b : ℤ) : ℕ → ℤ\n  | 0 => a\n  | 1 => b\n  | n + 2 => F a b (n + 1) + F a b n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each odd prime $p$, let $\\pi_p(a,b)$ be the least positive integer $t$ such that $F_{n+t}\\equiv F_n\\pmod p$ for every $n\\ge 0$. For $j\\in\\{-1,0,1\\}$, define",
+      "id": "least-period",
+      "lean_fragment": "def AndoyoPisano.ScalarPeriod (p : ℕ) (a b : ℤ) (t : ℕ) : Prop :=\n  0 < t ∧ ∀ n : ℕ, (AndoyoPisano.F a b (n + t) : ZMod p) = (AndoyoPisano.F a b n : ZMod p)\n\n/-- The least positive scalar period modulo `p`. -/\nnoncomputable def AndoyoPisano.pi (p : ℕ) (a b : ℤ) : ℕ :=\n  sInf {t | AndoyoPisano.ScalarPeriod p a b t}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "N_j(p,a,b)=\\#\\left\\{n:0\\le n<\\pi_p(a,b),\\ \\left(\\frac{F_n}{p}\\right)=j\\right\\},",
+      "id": "legendre-index-counts",
+      "lean_fragment": "noncomputable def AndoyoPisano.signCount (p : ℕ) (hp : p.Prime) (a b s : ℤ) : ℕ := by\n  classical\n  letI : Fact p.Prime := ⟨hp⟩\n  exact ((Finset.range (AndoyoPisano.pi p a b)).filter\n    fun n => legendreSym p (AndoyoPisano.F a b n) = s).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "K(p,a,b)=N_1(p,a,b)-N_{-1}(p,a,b)-N_0(p,a,b).",
+      "id": "integer-count-difference",
+      "lean_fragment": "noncomputable def AndoyoPisano.K (p : ℕ) (hp : p.Prime) (a b : ℤ) : ℤ :=\n  (AndoyoPisano.signCount p hp a b 1 : ℤ) - (AndoyoPisano.signCount p hp a b (-1) : ℤ) -\n    (AndoyoPisano.signCount p hp a b 0 : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\chi(a,b)=\\{K(p,a,b):p\\text{ is an odd prime}\\}.",
+      "id": "attained-values",
+      "lean_fragment": "def AndoyoPisano.chi (a b : ℤ) : Set ℤ :=\n  {k | ∃ (p : ℕ) (hp : p.Prime), p ≠ 2 ∧ AndoyoPisano.K p hp a b = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\vartheta_{(a,b)}(k)=\\{p:p\\text{ is an odd prime},\\ K(p,a,b)=k\\},",
+      "id": "full-prime-fiber",
+      "lean_fragment": "def AndoyoPisano.fiber (a b k : ℤ) : Set ℕ :=\n  {p | ∃ hp : p.Prime, p ≠ 2 ∧ AndoyoPisano.K p hp a b = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a,b\\in\\mathbb{Z}$ with $(a,b)\\ne(0,0)$. The odd primes include any odd prime dividing both initial values.",
+      "id": "integer-seeds",
+      "lean_fragment": "  ∀ a b : ℤ, (a, b) ≠ (0, 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such pair $(a,b)$ and every $k\\in\\chi(a,b)$, is $\\vartheta_{(a,b)}(k)$ countably infinite?",
+      "id": "universal-infinitude",
+      "lean_fragment": "  ∀ a b : ℤ, (a, b) ≠ (0, 0) →\n    ∀ k : ℤ, k ∈ AndoyoPisano.chi a b → (AndoyoPisano.fiber a b k).Infinite",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bb0dfa096cd522b20597179382413256a18cef0e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the affirmative assertion of Question 5.2 for every integer seed pair other than the zero pair. It quantifies over all attained differences and uses the full set of odd primes at each difference.",
+      "credit": "Jason D. Andoyo posed Question 5.2 in the January 2026 preprint. Trureturing later refuted the universal assertion by showing that for seeds zero and three, the difference negative one occurs only at the prime three.",
+      "motivation": "Andoyo’s numerical observations and graph labeling results motivate asking whether every Legendre count difference attained for a fixed pair of Fibonacci seeds recurs at infinitely many odd primes.",
+      "statement": "Define the Fibonacci sequence with initial values $a$ and $b$ by\n$$\nF_0=a,\\qquad F_1=b,\\qquad F_{n+2}=F_{n+1}+F_n\\quad(n\\ge 0).\n$$\nFor each odd prime $p$, let $\\pi_p(a,b)$ be the least positive integer $t$ such that $F_{n+t}\\equiv F_n\\pmod p$ for every $n\\ge 0$. For $j\\in\\{-1,0,1\\}$, define\n$$\nN_j(p,a,b)=\\#\\left\\{n:0\\le n<\\pi_p(a,b),\\ \\left(\\frac{F_n}{p}\\right)=j\\right\\},\n\\qquad\nK(p,a,b)=N_1(p,a,b)-N_{-1}(p,a,b)-N_0(p,a,b).\n$$\nThe counts are counts of indices, so a repeated residue contributes at each occurrence. The subtractions are in the integers. Define the prime fiber and the Pisano set by\n$$\n\\vartheta_{(a,b)}(k)=\\{p:p\\text{ is an odd prime},\\ K(p,a,b)=k\\},\n\\qquad\n\\chi(a,b)=\\{K(p,a,b):p\\text{ is an odd prime}\\}.\n$$\n\nFor every such pair $(a,b)$ and every $k\\in\\chi(a,b)$, is $\\vartheta_{(a,b)}(k)$ countably infinite?",
+      "title": "Andoyo Question 5.2 on Infinitely Many k-Pisano–Legendre Primes"
+    },
+    "zh": {
+      "contribution": "Lean 目标登记问题 5.2 的肯定命题。它遍历所有至少有一个初值非零的整数初值对及其已取到的差值，并对取得各差值的完整奇素数集合断言无穷性。",
+      "credit": "Jason D. Andoyo 在 2026 年 1 月的预印本中提出问题 5.2。Trureturing 后来给出否证。初值为零和三时，差值负一只在素数三处取到。",
+      "motivation": "Andoyo 根据数值观察及图标号结果提出这个问题。固定斐波那契递推的整数初值后，考察每个已经取到的勒让德计数差是否会在无穷多个奇素数下再次出现。",
+      "statement": "以 $a$ 和 $b$ 为初值，定义斐波那契数列\n$$\nF_0=a,\\qquad F_1=b,\\qquad F_{n+2}=F_{n+1}+F_n\\quad(n\\ge 0).\n$$\n对每个奇素数 $p$，令 $\\pi_p(a,b)$ 为满足对所有 $n\\ge 0$ 均有 $F_{n+t}\\equiv F_n\\pmod p$ 的最小正整数 $t$。对 $j\\in\\{-1,0,1\\}$，定义\n$$\nN_j(p,a,b)=\\#\\left\\{n:0\\le n<\\pi_p(a,b),\\ \\left(\\frac{F_n}{p}\\right)=j\\right\\},\n\\qquad\nK(p,a,b)=N_1(p,a,b)-N_{-1}(p,a,b)-N_0(p,a,b).\n$$\n这里按下标计数，同一余数每出现一次就计一次。减法在整数中进行。定义素数原像和皮萨诺集合\n$$\n\\vartheta_{(a,b)}(k)=\\{p:p\\text{ 为奇素数},\\ K(p,a,b)=k\\},\n\\qquad\n\\chi(a,b)=\\{K(p,a,b):p\\text{ 为奇素数}\\}.\n$$\n\n对每个这样的初值对 $(a,b)$ 和每个 $k\\in\\chi(a,b)$，集合 $\\vartheta_{(a,b)}(k)$ 是否可数无限？",
+      "title": "Andoyo 问题 5.2：k-皮萨诺–勒让德素数的无穷性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-081427-BA99-AndoyoPisanoPrimeFiberInfinitude",
+  "review_scope": {
+    "boundary_cases": "The seed pair with both entries zero and the prime two are excluded. Individual zero seeds, negative seeds and odd primes dividing both seeds are allowed. The counting interval starts at zero and excludes the next period endpoint.",
+    "correspondence": {
+      "conclusion": "The affirmative assertion requires the full odd prime fiber for each such value to be infinite, which gives countably infinite cardinality for a set of natural numbers.",
+      "correspondence": "The Lean target uses the same seeds and value in the Pisano set and the full fiber. The integer difference subtracts both the negative and zero Legendre counts.",
+      "definitions": "The manuscript follows Section One for the recurrence and Legendre symbol, Definitions 2.6 and 2.7 for periods and counts, and the definition before Table Three for the full fiber.",
+      "hypotheses": "The two seeds are arbitrary integers and their pair differs from the zero pair. The value must be attained at an odd prime for those seeds.",
+      "reviewer": "site-review-IdF0eoh9ZGYUaxNZoVfUzAA5j7IXLY_WOfPF8DBcCfg",
+      "scope": "The target covers the entire original question of Jason D. Andoyo. The cited Trureturing theorem separately refutes its affirmative assertion.",
+      "source_statement": "Question 5.2 on page 23 of Jason D. Andoyo’s first preprint version asks whether each attained difference for each permitted seed pair has countably infinitely many odd prime realizations."
+    },
+    "dependencies": "The target uses finite index ranges, sets of natural numbers, the natural least period, equality in the residue ring, and the Mathlib Legendre symbol with a primality witness.",
+    "domains": "The seeds and the count difference are integers. Sequence indices and prime moduli are natural numbers. Each counted Legendre symbol has value negative one, zero, or one.",
+    "nonvacuity": "The recurrence acts by an invertible map on a finite residue pair space, so a positive period exists. An attained value has a prime witness, including in the cited example where only one prime realizes the value.",
+    "preparer": "site-publication-bb0dfa096cd522b20597179382413256a18cef0e",
+    "reviewer": "site-review-IdF0eoh9ZGYUaxNZoVfUzAA5j7IXLY_WOfPF8DBcCfg",
+    "source_sha256": "11b4675e3a12f4483cc7528f7bb4b5be0b2c15f4af2a245ce202647f4561e216",
+    "target_digest": "5015596921f1e2250fb4e7964df1b715fe4621a394f827e4466441e78941613a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jason D. Andoyo"
+    ],
+    "locator": "arXiv:2601.10561v1, Section 5, p. 23, Question 5.2.",
+    "path": "README.md",
+    "prior_credit": "Jason D. Andoyo posed Question 5.2. TrureTuring refutes its universal assertion in the cited theorem. The initial values (0,3) give the value −1 at p = 3. An alternating recurrence identity forces even least periods at every other odd prime for these initial values, so the corresponding count differences are even and the fiber at −1 is exactly {3}.",
+    "revision": "bb0dfa096cd522b20597179382413256a18cef0e",
+    "sha256": "11b4675e3a12f4483cc7528f7bb4b5be0b2c15f4af2a245ce202647f4561e216"
+  },
+  "source_digest": "11b4675e3a12f4483cc7528f7bb4b5be0b2c15f4af2a245ce202647f4561e216",
+  "sources": {
+    "README.md": {
+      "sha256": "11b4675e3a12f4483cc7528f7bb4b5be0b2c15f4af2a245ce202647f4561e216"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Range\nimport Mathlib.Data.Set.Finite.Basic\nimport Mathlib.NumberTheory.LegendreSymbol.Basic\nimport Mathlib.Order.Lattice.Nat\n\n/-- The integer Fibonacci recurrence with initial terms `a` and `b`. -/\ndef AndoyoPisano.F (a b : ℤ) : ℕ → ℤ\n  | 0 => a\n  | 1 => b\n  | n + 2 => F a b (n + 1) + F a b n\n\n/-- A positive scalar period modulo `p` starting at index zero. -/\ndef AndoyoPisano.ScalarPeriod (p : ℕ) (a b : ℤ) (t : ℕ) : Prop :=\n  0 < t ∧ ∀ n : ℕ, (AndoyoPisano.F a b (n + t) : ZMod p) = (AndoyoPisano.F a b n : ZMod p)\n\n/-- The least positive scalar period modulo `p`. -/\nnoncomputable def AndoyoPisano.pi (p : ℕ) (a b : ℤ) : ℕ :=\n  sInf {t | AndoyoPisano.ScalarPeriod p a b t}\n\n/-- Count indices in the least period whose Legendre symbol is `s`. -/\nnoncomputable def AndoyoPisano.signCount (p : ℕ) (hp : p.Prime) (a b s : ℤ) : ℕ := by\n  classical\n  letI : Fact p.Prime := ⟨hp⟩\n  exact ((Finset.range (AndoyoPisano.pi p a b)).filter\n    fun n => legendreSym p (AndoyoPisano.F a b n) = s).card\n\n/-- The Legendre count difference in the integers, including the zero class. -/\nnoncomputable def AndoyoPisano.K (p : ℕ) (hp : p.Prime) (a b : ℤ) : ℤ :=\n  (AndoyoPisano.signCount p hp a b 1 : ℤ) - (AndoyoPisano.signCount p hp a b (-1) : ℤ) -\n    (AndoyoPisano.signCount p hp a b 0 : ℤ)\n\n/-- The set of all Legendre count differences attained at odd primes. -/\ndef AndoyoPisano.chi (a b : ℤ) : Set ℤ :=\n  {k | ∃ (p : ℕ) (hp : p.Prime), p ≠ 2 ∧ AndoyoPisano.K p hp a b = k}\n\n/-- The full set of odd primes attaining the specified value `k`. -/\ndef AndoyoPisano.fiber (a b k : ℤ) : Set ℕ :=\n  {p | ∃ hp : p.Prime, p ≠ 2 ∧ AndoyoPisano.K p hp a b = k}\n\n/-- Andoyo, arXiv:2601.10561v1, Question 5.2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a b : ℤ, (a, b) ≠ (0, 0) →\n    ∀ k : ℤ, k ∈ AndoyoPisano.chi a b → (AndoyoPisano.fiber a b k).Infinite\n",
+    "state": "preparing",
+    "target_digest": "5015596921f1e2250fb4e7964df1b715fe4621a394f827e4466441e78941613a"
+  },
+  "target_id": "proposition"
+}
